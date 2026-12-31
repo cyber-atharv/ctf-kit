@@ -19,6 +19,7 @@ Every pull request that changes `skills/`, `src/` or `.claude-plugin/` adds a li
 
 ### Removed
 
+- Unused `--format`/`-f` option from `ctf writeup` and `preferences.writeup_format` config key; legacy `config.yaml` files containing `preferences.writeup_format` continue to load without error (#5).
 - Legacy `.claude/commands/` slash-command copies; load the in-repo plugin with `claude --plugin-dir .` (#21).
 
 ### Security

@@ -103,9 +103,6 @@ def generate_writeup(
     path: Annotated[
         Path | None, typer.Argument(help="Challenge path (default: current directory)")
     ] = None,
-    output_format: Annotated[
-        str, typer.Option("--format", "-f", help="Output format: markdown, html")
-    ] = "markdown",
     output: Annotated[Path | None, typer.Option("--output", "-o", help="Output file path")] = None,
     export_all: Annotated[
         bool, typer.Option("--all", "-a", help="Export all challenges in competition")
@@ -120,11 +117,8 @@ def generate_writeup(
     Examples:
         ctf writeup                    # Generate for current challenge
         ctf writeup --all              # Export all competition challenges
-        ctf writeup --format html      # Generate HTML writeup
         ctf writeup -o writeup.md      # Specify output file
     """
-    _ = output_format  # Reserved for future HTML support
-
     target_path = path or Path.cwd()
 
     if export_all:

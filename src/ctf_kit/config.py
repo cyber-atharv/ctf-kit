@@ -31,7 +31,6 @@ class PreferencesConfig(BaseModel):  # type: ignore[misc]
     """User preferences."""
 
     auto_commit: bool = False
-    writeup_format: str = "markdown"
     include_failed_attempts: bool = True
     organize_by_category: bool = False
 

@@ -91,7 +91,6 @@ api_keys:
 # Preferences
 preferences:
   auto_commit: false
-  writeup_format: markdown
   include_failed_attempts: true
 """
 

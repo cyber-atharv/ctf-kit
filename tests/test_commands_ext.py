@@ -556,6 +556,11 @@ class TestGenerateWriteup:
         content = (ctf_dir / "writeup.md").read_text()
         assert "RSA-2048" in content
 
+    def test_generate_writeup_rejects_format_option(self, tmp_path: Path) -> None:
+        """The removed --format/-f option should exit with code 2 (no such option)."""
+        result = runner.invoke(app, ["writeup", str(tmp_path), "--format", "html"])
+        assert result.exit_code == 2
+
 
 class TestDetectCategory:
     """Tests for the _detect_category helper."""
@@ -671,15 +676,26 @@ class TestPreferencesConfig:
         """Preferences should have expected defaults."""
         prefs = PreferencesConfig()
         assert prefs.auto_commit is False
-        assert prefs.writeup_format == "markdown"
         assert prefs.include_failed_attempts is True
         assert prefs.organize_by_category is False
 
     def test_preferences_config_with_values(self) -> None:
         """Preferences can be overridden."""
-        prefs = PreferencesConfig(auto_commit=True, writeup_format="html")
+        prefs = PreferencesConfig(auto_commit=True, include_failed_attempts=False)
         assert prefs.auto_commit is True
-        assert prefs.writeup_format == "html"
+        assert prefs.include_failed_attempts is False
+
+    def test_load_config_ignores_legacy_writeup_format(self, tmp_path: Path) -> None:
+        """A config.yaml that still contains preferences.writeup_format loads without error."""
+        ctf_kit_dir = tmp_path / ".ctf-kit"
+        ctf_kit_dir.mkdir()
+        (ctf_kit_dir / "config.yaml").write_text(
+            "preferences:\n  auto_commit: true\n  writeup_format: markdown\n"
+        )
+
+        cfg = load_config(tmp_path)
+        assert cfg.preferences.auto_commit is True
+        assert not hasattr(cfg.preferences, "writeup_format")
 
 
 class TestChallengeConfig:

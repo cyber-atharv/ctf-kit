@@ -94,7 +94,7 @@ ctf analyze <path> [--verbose]      # inspect files and guess the category
 ctf check [--category <category>]   # which tools are installed
 ctf tools                           # all tools and their status
 ctf run <tool> [args...]            # run one tool directly
-ctf writeup                         # Markdown writeup from the .ctf/ notes (HTML not yet)
+ctf writeup                         # Markdown writeup from the .ctf/ notes
 ```
 
 ### Example
